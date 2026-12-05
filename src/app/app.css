@@ -1,0 +1,301 @@
+/* ===================== FShop — thème vert ===================== */
+:host {
+  --vert-900: #052e1a;
+  --vert-800: #064e3b;
+  --vert-700: #047857;
+  --vert-600: #16a34a;
+  --vert-500: #22c55e;
+  --vert-400: #4ade80;
+  --vert-100: #dcfce7;
+  --vert-50: #f0fdf4;
+  --citron: #bef264;
+  --texte: #14352a;
+  --texte-doux: #4b6b5d;
+  --rouge: #dc2626;
+  --ombre: 0 10px 30px rgba(6, 78, 59, 0.12);
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+h1 { text-align: center; font-size: 30px; font-weight: 800; }
+
+/* ---------- Boutons ---------- */
+button {
+  background: linear-gradient(135deg, var(--vert-500), var(--vert-600));
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+button:hover {
+  background: linear-gradient(135deg, var(--vert-600), var(--vert-700));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(22, 163, 74, 0.45);
+}
+button:active { transform: translateY(0); }
+
+/* ---------- Mise en page : catalogue + panier latéral ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.contenu { min-width: 0; }
+
+/* ---------- Panier (colonne latérale collante) ---------- */
+.bo {
+  position: sticky;
+  top: 20px;
+  order: 2;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 22px 20px;
+  color: white;
+  text-align: center;
+  background: linear-gradient(160deg, var(--vert-800), var(--vert-600));
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(5, 46, 26, 0.3);
+  border-top: 4px solid var(--citron);
+}
+.bo h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+.panier-liste { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.panier-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 8px 8px 8px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  text-align: left;
+}
+.btn-supprimer {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--rouge);
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.btn-supprimer:hover { background: var(--rouge); color: white; box-shadow: none; }
+.btn-vider {
+  width: 100%;
+  background: rgba(5, 46, 26, 0.55);
+  padding: 10px 20px;
+  margin-top: 6px;
+  box-shadow: none;
+}
+.btn-vider:hover { background: var(--vert-900); box-shadow: none; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 20px 10px;
+}
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 20px;
+  background: white;
+  padding: 6px;
+  box-shadow: var(--ombre);
+}
+.nom-boutique {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--vert-800);
+}
+.lettre-accent {
+  font-size: 80px;
+  background: linear-gradient(135deg, var(--vert-500), var(--vert-700));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Champs (tous de même taille) ---------- */
+.champ {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: 50px;
+  padding: 0 20px;
+  margin: 0 auto;
+  border: 2px solid var(--vert-100);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: white;
+  color: var(--texte);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.champ:focus {
+  border-color: var(--vert-500);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+}
+
+/* ---------- Recherche ---------- */
+.zone-recherche { text-align: center; margin: 10px 0 20px; }
+.zone-recherche .champ { box-shadow: var(--ombre); }
+.filtre-dispo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 500;
+  color: var(--vert-800);
+  cursor: pointer;
+}
+.filtre-dispo input { accent-color: var(--vert-600); width: 18px; height: 18px; }
+
+.sous-titre {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--vert-800);
+  margin: 20px 16px 10px;
+}
+
+/* ---------- Catalogue ---------- */
+.grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 10px 0 60px; }
+.carte {
+  background: white;
+  border: 1px solid var(--vert-100);
+  padding: 20px;
+  border-radius: 22px;
+  width: 300px;
+  text-align: center;
+  margin: 10px;
+  box-shadow: var(--ombre);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.carte:hover {
+  transform: translateY(-8px);
+  border-color: var(--vert-400);
+  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.25);
+}
+.carte-image {
+  background: linear-gradient(160deg, var(--vert-50), var(--vert-100));
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.carte-image img { width: 75%; transition: transform 0.35s ease; }
+.carte:hover .carte-image img { transform: scale(1.08); }
+.carte h3 { font-size: 18px; font-weight: 600; color: var(--vert-900); margin-bottom: 8px; }
+.prix {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--vert-700);
+  background: var(--vert-100);
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.stock { font-size: 14px; margin-bottom: 14px; }
+.stock.dispo { color: var(--vert-600); font-weight: 500; }
+.stock.rupture { color: var(--rouge); font-weight: 600; }
+
+/* ---------- Pied de page + formulaire ---------- */
+.pied {
+  width: 100%;
+  padding: 60px 16px 30px;
+  color: white;
+  background:
+    linear-gradient(135deg, rgba(5, 46, 26, 0.94), rgba(4, 120, 87, 0.9));
+  background-size: cover;
+  background-position: center;
+  border-radius: 40px 40px 0 0;
+}
+
+.formulaire {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 32px 34px;
+  background: white;
+  color: var(--texte);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.formulaire-entete { text-align: center; margin: 26px 0 8px; }
+.formulaire-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  font-size: 30px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--vert-500), var(--vert-700));
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.4);
+  transform: rotate(-6deg);
+}
+.formulaire-titre { font-size: 22px; font-weight: 700; color: var(--vert-800); margin-top: 14px; }
+.formulaire-sous { font-size: 13px; color: var(--texte-doux); margin-top: 4px; }
+.formulaire label {
+  display: block;
+  max-width: 420px;
+  margin: 16px auto 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--vert-800);
+}
+.formulaire .champ { background: var(--vert-50); }
+.formulaire .champ:focus { background: white; }
+.btn-ajout {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: 52px;
+  margin: 26px auto 0;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.btn-ajout::before { content: "＋ "; font-weight: 800; }
+
+.copyright { text-align: center; margin-top: 36px; font-size: 14px; color: var(--vert-100); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .page { grid-template-columns: 1fr; padding: 0 16px; }
+  .bo { position: static; order: -1; max-height: 50vh; }
+}
+@media (max-width: 600px) {
+  .nom-boutique { font-size: 40px; }
+  .lettre-accent { font-size: 56px; }
+  .sous-titre { font-size: 22px; }
+  .carte { width: 100%; max-width: 350px; margin: 8px 0; }
+  .formulaire { padding: 0 20px 28px; }
+  .formulaire::before { margin: 0 -20px; }
+}
